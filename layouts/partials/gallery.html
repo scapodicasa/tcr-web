@@ -1,14 +1,19 @@
-<!-- Gallery -->
+<!-- Gallery: 6 riquadri; all'apertura le prime 6 foto di data/gallery.yml,
+     poi (se sono più di 6) ruotano a caso: vedi assets/js/gallery-rotator.js -->
+{{ $slots := 6 }}
 <section class="wrapper style1 align-center" {{ with .id }} id="{{ . }}"{{ end }}>
     <div class="inner">
         <h2>{{ .title }}</h2>
         <p>{{ .content | safeHTML }}</p>
     </div>
 
-    <!-- Gallery -->
-    <div class="gallery {{ .style }}">
-        {{ range .pictures }}
+    <div class="gallery {{ .style }}" data-rotate="{{ gt (len .pictures) $slots }}">
+        {{ range first $slots .pictures }}
             {{ partial "picture" . }}
         {{ end }}
     </div>
+
+    {{ if gt (len .pictures) $slots }}
+    <script type="application/json" id="gallery-pictures">{{ .pictures | jsonify | safeJS }}</script>
+    {{ end }}
 </section>

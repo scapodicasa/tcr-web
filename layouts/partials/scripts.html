@@ -13,3 +13,6 @@
 <!-- Scripts -->
 <script src='{{ $js.RelPermalink }}'></script>
 
+
+{{ $rotator := resources.Get "js/gallery-rotator.js" | minify | fingerprint }}
+<script src="{{ $rotator.RelPermalink }}" defer></script>
