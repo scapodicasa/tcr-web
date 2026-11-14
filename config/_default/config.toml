@@ -32,6 +32,7 @@ disableKinds = ["taxonomy", "taxonomyTerm", "section"]
 ## -----------------------------------------------
 
 [Params]
+  description = "The Cracking Reeds: Irish folk band from Turin, Italy. Listen to our music and book a show."
 
 [Params.social]
   email = "info@thecrackingreeds.band"

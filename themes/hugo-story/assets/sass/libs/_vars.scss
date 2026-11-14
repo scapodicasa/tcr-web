@@ -40,8 +40,8 @@
 	$font: (
 		family:				('Noto Sans', Helvetica, sans-serif),
 		family-fixed:		('Courier New', monospace),
-		weight:				100,
-		weight-bold:		300,
+		weight:				400,
+		weight-bold:		600,
 		kerning-none:		0em,
 		kerning:			0em,
 		kerning-alt:		0.125em
@@ -57,15 +57,17 @@
 		color6:				#64abb4,
 		color7:				#6ba78c,
 
-		bg:					#ffffff,
-		bg-alt:				#eeeeee,
-		fg:					#000000,
-		fg-bold:			#000000,
-		fg-light:			rgba(0,0,0,0.75),
-		border:				rgba(0,0,0,0.2),
-		border-alt:			rgba(0,0,0,0.075),
-		border-bg:			rgba(0,0,0,0.05),
-		accent:				#837164,
+		// Tema scuro (palette chiara precedente: bg #f5f4f0, bg-alt #e9e7e1,
+		// fg #1c1c1c, fg-bold #111111, bordi rgba(0,0,0,...), accent #56664f)
+		bg:					#161616,
+		bg-alt:				#1f1f1f,
+		fg:					#e6e4de,
+		fg-bold:			#f5f4f0,
+		fg-light:			rgba(230,228,222,0.75),
+		border:				rgba(230,228,222,0.25),
+		border-alt:			rgba(230,228,222,0.1),
+		border-bg:			rgba(230,228,222,0.06),
+		accent:				#9aab8c,
 
 		invert: (
 			bg:				#000000,
@@ -76,6 +78,6 @@
 			border:			rgba(255,255,255,1.0),
 			border-alt:		rgba(255,255,255,0.125),
 			border-bg:		rgba(255,255,255,0.125),
-			accent:			#837164
+			accent:			#9aab8c
 		),
 	);

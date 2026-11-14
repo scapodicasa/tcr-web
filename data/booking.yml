@@ -1,13 +1,15 @@
 ####################### Spotlight #########################
-style: "style1 orient-left content-align-left image-position-center onscroll-image-fade-left"
+style: "style1 orient-right content-align-left image-position-center onscroll-image-fade-right"
 id: "booking"
 title : "Book a show"
 content: |
-  <span class="fav icon fa-envelope"></span> <a href=mailto:info@thecrackingreeds.band>info@thecrackingreeds.band</a>
-  <br />
-  <span class="fav icon fa-phone"></span> <a href="tel:+393285607864">+39 3285607864</a>
+  <ul class="contact-list">
+    <li><span class="fav icon fa-envelope"></span><a href="mailto:info@thecrackingreeds.band">info@thecrackingreeds.band</a></li>
+    <li><span class="fav icon fa-phone"></span><a href="tel:+393285607864">+39 328 560 7864</a></li>
+  </ul>
 button: 
   label: "Get our press kit"
   link: "https://drive.google.com/drive/folders/1qrlnnMofI9by1LlAIdMAkVHrIZCYt4Bn"
   blank: true
 image: "images/booking.jpg"
+imageAlt: "The Cracking Reeds, black and white portrait"

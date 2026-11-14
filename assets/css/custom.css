@@ -1,0 +1,317 @@
+/* ==========================================================================
+   Personalizzazioni The Cracking Reeds
+   Caricato dopo il CSS del tema (vedi layouts/partials/head.html):
+   qui si sovrascrive lo stile di hugo-story senza toccare il tema.
+   ========================================================================== */
+
+/* Palette ispirata all'artwork dell'EP (grafite, carta, nastro bianco)
+   e alle foto 2026 (edera sul muro di pietra) — versione scura */
+:root {
+	--tcr-paper: #161616;      /* sfondo: grafite delle strisce dell'artwork */
+	--tcr-tint: #1f1f1f;       /* sezioni in evidenza */
+	--tcr-ink: #e6e4de;        /* titoli e testi brevi: color carta */
+	--tcr-text: #cfccc5;       /* paragrafi: un tono sotto, meno abbagliante */
+	--tcr-graphite: #0e0e0e;   /* footer */
+	--tcr-accent: #9aab8c;     /* verde edera schiarito per lo sfondo scuro */
+	--tcr-accent-dark: #85977a;
+	--tcr-accent-text: #9aab8c; /* accento usato come colore del testo */
+	--tcr-on-accent: #161616;  /* testo sopra un riempimento color accento */
+	--tcr-faint: rgba(230, 228, 222, 0.3);
+	--tcr-muted: rgba(230, 228, 222, 0.6);
+	--tcr-line: rgba(230, 228, 222, 0.14);
+	--tcr-radius: 12px;
+	/* grana leggera, come la carta della copertina */
+	--tcr-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .035 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Palette chiara precedente — per tornarci, sostituire i valori sopra con:
+	--tcr-paper: #f5f4f0;  --tcr-tint: #eae8e2;  --tcr-ink: #1c1c1c;
+	--tcr-text: #1c1c1c;  --tcr-graphite: #232323;  --tcr-accent: #56664f;  --tcr-accent-dark: #46543f;
+	--tcr-accent-text: #46543f;  --tcr-on-accent: #fff;
+	--tcr-faint: rgba(0, 0, 0, 0.3);  --tcr-muted: rgba(28, 28, 28, 0.6);
+	--tcr-line: rgba(28, 28, 28, 0.12);
+	e nella grana feColorMatrix '0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .05 0'
+	(più i colori del tema in themes/hugo-story/assets/sass/libs/_vars.scss) */
+
+html {
+	scroll-behavior: smooth;
+}
+
+/* Il tema usa una base di 24px sugli schermi grandi: troppo dispersiva.
+   Scala più contenuta (tutto il sito è in rem, quindi si ridimensiona insieme). */
+html { font-size: 14pt; }
+
+@media screen and (max-width: 1680px) {
+	html { font-size: 12.5pt; }
+}
+
+@media screen and (max-width: 1280px) {
+	html { font-size: 12pt; }
+}
+
+@media screen and (max-width: 736px) {
+	html { font-size: 11.5pt; }
+}
+
+body {
+	background-color: var(--tcr-paper);
+	background-image: var(--tcr-grain);
+	color: var(--tcr-ink);
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+	text-rendering: optimizeLegibility;
+}
+
+/* --- Testo ---------------------------------------------------------------- */
+
+/* Testo chiaro su fondo scuro: peso pieno, colore leggermente attenuato
+   (il bianco carta pieno "abbaglia" sui paragrafi lunghi), un filo di spaziatura */
+.spotlight .content .text,
+.wrapper .inner > p {
+	font-size: 0.95rem;
+	line-height: 1.75;
+	letter-spacing: 0.01em;
+	color: var(--tcr-text);
+}
+
+.spotlight .content .text p {
+	margin-bottom: 1.25em;
+}
+
+.spotlight .content .text > :last-child {
+	margin-bottom: 0;
+}
+
+.spotlight .content h2,
+.wrapper .inner > h2 {
+	margin-bottom: 1.5rem;
+}
+
+/* Righe di testo non troppo lunghe */
+.spotlight .content {
+	max-width: 40rem;
+}
+
+.spotlight .content .actions {
+	margin-top: 2.5rem;
+}
+
+/* Link nel testo: sottolineatura sottile e staccata dal testo */
+.spotlight .content .text a,
+.wrapper .inner > p a,
+footer.wrapper p a {
+	text-decoration-thickness: 1px;
+	text-underline-offset: 0.2em;
+}
+
+.spotlight .content .text a:hover,
+.wrapper .inner > p a:hover {
+	color: var(--tcr-accent);
+}
+
+/* --- Bottoni -------------------------------------------------------------- */
+
+.spotlight .button:hover {
+	background-color: var(--tcr-accent);
+	box-shadow: none;
+	color: var(--tcr-on-accent) !important;
+}
+
+.spotlight .button:active {
+	background-color: var(--tcr-accent-dark);
+}
+
+/* Bottone "Discover" nel banner: chiaro, per staccare sulla foto scura */
+.banner .button.alternate {
+	background-color: var(--tcr-ink);
+	color: var(--tcr-paper) !important;
+}
+
+.banner .button.alternate:hover {
+	background-color: var(--tcr-accent);
+	color: var(--tcr-on-accent) !important;
+}
+
+/* --- Musica --------------------------------------------------------------- */
+
+#wrapper > .music-section {
+	background-color: var(--tcr-tint);
+	background-image: var(--tcr-grain);
+}
+
+.music-embeds {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: 2.5rem;
+	margin-top: 3rem;
+}
+
+.music-embeds iframe {
+	display: block;
+	width: 100%;
+	max-width: 720px;
+	border: 0;
+	border-radius: var(--tcr-radius);
+	box-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+	background-color: #000;
+}
+
+.music-embeds .youtube-video {
+	aspect-ratio: 16 / 9;
+	height: auto;
+}
+
+/* --- Gallery ------------------------------------------------------------- */
+
+/* Griglia regolare: 3 colonne, miniature tutte della stessa proporzione */
+.gallery.style1 article {
+	width: 33.3333%;
+}
+
+.gallery.style1 article .image img {
+	aspect-ratio: 3 / 2;
+	object-fit: cover;
+	height: auto;
+}
+
+@media screen and (max-width: 736px) {
+	.gallery.style1 article {
+		width: 50%;
+	}
+}
+
+/* --- Contatti (Book a show) ----------------------------------------------- */
+
+.spotlight .content ul.contact-list {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.contact-list li {
+	display: flex;
+	align-items: center;
+	gap: 1rem;
+	padding: 0.4rem 0;
+}
+
+.contact-list .icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+	width: 2.5rem;
+	height: 2.5rem;
+	border-radius: 50%;
+	background-color: var(--tcr-tint);
+	color: var(--tcr-accent);
+	font-size: 0.9rem;
+}
+
+.contact-list a {
+	text-decoration: none !important;
+	border-bottom: 1px solid var(--tcr-line);
+	transition: border-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.contact-list a:hover {
+	border-bottom-color: var(--tcr-accent);
+}
+
+/* --- Line-up -------------------------------------------------------------- */
+
+.spotlight .content ul.lineup {
+	list-style: none;
+	padding: 0;
+	margin: 0;
+}
+
+.lineup li {
+	padding: 0;
+	margin: 0 0 1.1rem;
+	font-size: 1.1rem;
+	line-height: 1.5;
+}
+
+.lineup li:last-child {
+	margin-bottom: 0;
+}
+
+.lineup-role {
+	font-style: italic;
+	color: var(--tcr-accent-text);
+}
+
+.lineup-role::before {
+	content: "\2014";
+	font-style: normal;
+	color: var(--tcr-faint);
+	margin: 0 0.6em;
+}
+
+/* --- Footer --------------------------------------------------------------- */
+
+#wrapper > footer.wrapper {
+	background-color: var(--tcr-graphite);
+	background-image: var(--tcr-grain);
+	color: var(--tcr-muted);
+	box-shadow: inset 0 1px var(--tcr-line);
+}
+
+footer.wrapper a {
+	color: #fff;
+}
+
+footer.wrapper a:hover {
+	color: var(--tcr-accent);
+	opacity: 0.8;
+}
+
+footer.wrapper ul.icons {
+	margin-bottom: 2rem;
+}
+
+footer.wrapper ul.icons li {
+	padding: 0 0.6rem;
+}
+
+footer.wrapper ul.icons a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.75rem;
+	height: 2.75rem;
+	border-radius: 50%;
+	border: 1px solid rgba(255, 255, 255, 0.25);
+	text-decoration: none;
+	transition: background-color 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+
+footer.wrapper ul.icons a:hover {
+	background-color: var(--tcr-accent);
+	border-color: var(--tcr-accent);
+	color: var(--tcr-on-accent);
+	opacity: 1;
+}
+
+footer.wrapper p {
+	font-size: 0.85rem;
+	line-height: 1.9;
+	margin: 0;
+}
+
+/* --- Mobile --------------------------------------------------------------- */
+
+@media screen and (max-width: 736px) {
+	.music-embeds {
+		gap: 1.5rem;
+		margin-top: 2rem;
+	}
+
+	/* Su mobile il tema centra i contenuti: liste allineate di conseguenza */
+	.spotlight .content ul.contact-list {
+		display: inline-block;
+		text-align: left;
+	}
+}

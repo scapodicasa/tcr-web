@@ -1,9 +1,8 @@
 <head>
 	<title>{{ .Site.Title }}</title>
 	<meta charset="utf-8" />
-	<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-	<meta name="description" content="">
-	<meta name="author" content="">
+	<meta name="viewport" content="width=device-width, initial-scale=1" />
+	<meta name="description" content="{{ site.Params.description }}">
 	{{ if .Site.Params.favicon }}
 	{{ partial "favicon" }}
 	{{ end }}
@@ -23,6 +22,10 @@
 	{{ $noscript := resources.Get "sass/noscript.scss" | resources.ExecuteAsTemplate "noscript.scss" . | toCSS (dict "targetPath" "css/noscript.css" "enableSourceMap" false) }}
 	<noscript><link rel="stylesheet" href="{{ ($noscript | minify).RelPermalink }}" /></noscript>
 	{{end}}
+
+	<!-- Custom CSS (sovrascrive il tema) -->
+	{{ $custom := resources.Get "css/custom.css" | minify | fingerprint }}
+	<link rel="stylesheet" href="{{ $custom.RelPermalink }}">
 
 	<!-- FontAwesome CSS -->
 	{{ range .Site.Params.asset.fontawesome_css -}}
