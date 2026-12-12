@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+  <url>
+    <loc>https://thecrackingreeds.band/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thecrackingreeds.band/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://thecrackingreeds.band/it/"/>
+  </url>
+  <url>
+    <loc>https://thecrackingreeds.band/it/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thecrackingreeds.band/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://thecrackingreeds.band/it/"/>
+  </url>
+  <url>
+    <loc>https://thecrackingreeds.band/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thecrackingreeds.band/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://thecrackingreeds.band/it/privacy/"/>
+  </url>
+  <url>
+    <loc>https://thecrackingreeds.band/it/privacy/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://thecrackingreeds.band/privacy/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://thecrackingreeds.band/it/privacy/"/>
+  </url>
+</urlset>

@@ -1,9 +1,0 @@
-title: "Our music"
-id: "music"
-content: |
-  Find more music and videos on our <a href="https://www.youtube.com/@TheCrackingReeds" target="_blank">YouTube channel</a>!
-style: "style1 content-align-center image-position-center onscroll-image-fade-in"
-videos:
-  - id: BrcwOBJ2MWE
-spotify:
-  - id: 79UP2AlcSLvYb2q3vNaztq

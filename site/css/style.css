@@ -1,0 +1,446 @@
+/* The Cracking Reeds */
+
+@font-face {
+  font-family: "ED Brigid";
+  src: url("../fonts/ed-brigid.woff") format("woff");
+  font-display: swap;
+}
+
+/* Alegreya Sans, di Juan Pablo del Peral (Huerta Tipográfica). SIL Open Font License 1.1, https://openfontlicense.org */
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("../fonts/alegreya-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("../fonts/alegreya-sans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Alegreya Sans";
+  src: url("../fonts/alegreya-sans-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+/* Palette: solo grafite e carta, come l'artwork dell'EP; il colore lo portano le foto */
+:root {
+  --bg: #161616;
+  --bg-deep: #0e0e0e;
+  --bg-raised: #1f1f1f;
+  --paper: #e6e4de;
+  --text: #cfccc5;
+  --muted: #9d9b95;
+  --line: rgba(230, 228, 222, 0.16);
+
+  --title: "ED Brigid", Georgia, serif;
+  --body: "Alegreya Sans", "Gill Sans", "Trebuchet MS", sans-serif;
+
+  --gutter: clamp(1.25rem, 5vw, 5rem);
+  --space: clamp(3.5rem, 6.5vw, 6rem);
+  --page: 90rem;
+  --header: 4.25rem;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html.is-ready { scroll-behavior: smooth; } /* vedi js/main.js */
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font: 400 clamp(1.125rem, 1.05rem + 0.3vw, 1.3rem)/1.6 var(--body);
+  -webkit-font-smoothing: antialiased;
+}
+
+img, iframe { display: block; max-width: 100%; }
+img { height: auto; }
+iframe { border: 0; }
+ul { list-style: none; margin: 0; padding: 0; }
+
+h2 {
+  margin: 0 0 1.75rem;
+  color: var(--paper);
+  font: 400 clamp(2.6rem, 1.6rem + 3.6vw, 4.75rem)/1.05 var(--title);
+  text-wrap: balance;
+}
+
+p { margin: 0 0 1.2em; }
+p:last-child { margin-bottom: 0; }
+
+a {
+  color: var(--paper);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+  transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+a:hover { color: #fff; }
+
+:focus-visible { outline: 2px solid var(--paper); outline-offset: 4px; }
+
+section { scroll-margin-top: var(--header); }
+
+.button {
+  display: inline-block;
+  padding: 0.7em 1.5em 0.65em;
+  border: 1px solid var(--paper);
+  border-radius: 3px;
+  font: 500 1.15rem/1.2 var(--body);
+  text-decoration: none;
+}
+.button-solid { background: var(--paper); color: var(--bg); }
+.button:hover { background: var(--paper); color: var(--bg); }
+.button-solid:hover { background: #fff; border-color: #fff; }
+
+.skip-link {
+  position: fixed;
+  z-index: 30;
+  top: 0;
+  left: 0;
+  padding: 0.75rem 1.25rem;
+  background: var(--paper);
+  color: var(--bg);
+  transform: translateY(-110%);
+}
+.skip-link:focus { transform: none; }
+
+/* --- Menu ----------------------------------------------------------------- */
+
+.site-header {
+  position: fixed;
+  z-index: 20;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header);
+  padding: 0 var(--gutter);
+  transition: background-color 0.3s;
+}
+.site-header.is-solid { background: var(--bg-deep); }
+.site-header.is-open { background: var(--bg-raised); }
+
+.brand, .menu a, .menu-toggle {
+  color: var(--paper);
+  font: 500 1.15rem/1 var(--body);
+  text-decoration: none;
+  white-space: nowrap;
+}
+.brand { font-family: var(--title); font-weight: 400; font-size: clamp(1.05rem, 5.5vw, 1.3rem); transition: opacity 0.3s, visibility 0.3s, color 0.2s; }
+/* Sull'hero c'è già il logo: il nome compare nel menu dopo averlo superato */
+.over-hero .brand { opacity: 0; visibility: hidden; }
+
+.menu { display: flex; gap: clamp(1.25rem, 2.5vw, 2.5rem); }
+.menu a { padding: 0.6rem 0 0.5rem; border-bottom: 1px solid transparent; }
+.menu a:hover, .brand:hover { color: #fff; }
+.menu a:hover { border-color: var(--muted); }
+.menu a[aria-current] { color: #fff; border-color: currentColor; }
+
+.menu .lang { color: var(--muted); }
+.menu .lang:hover { color: #fff; }
+
+.menu-toggle { display: none; }
+
+@media (max-width: 1120px) {
+  .menu-toggle {
+    display: block;
+    padding: 0.8rem 0;
+    background: none;
+    border: 0;
+    cursor: pointer;
+  }
+  .menu {
+    position: absolute;
+    inset: 100% 0 auto;
+    flex-direction: column;
+    gap: 0;
+    padding: 0.5rem var(--gutter) 1.75rem;
+    background: var(--bg-raised);
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity 0.2s, visibility 0.2s;
+  }
+  .is-open .menu { visibility: visible; opacity: 1; }
+  .menu a { padding: 1rem 0 0.85rem; font-size: 1.5rem; border-color: var(--line); }
+  .menu a:last-child:not([aria-current]) { border-color: transparent; }
+}
+
+/* --- Hero ----------------------------------------------------------------- */
+
+.hero {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 30rem;
+  overflow: hidden;
+  background: #000;
+}
+.hero-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 45% 100%;
+}
+/* Scurisce il muro dietro logo e menu; in basso raccorda con la pagina */
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, var(--bg) 0, transparent 22%),
+    linear-gradient(to bottom, rgba(0, 0, 0, 0.6) 0, rgba(0, 0, 0, 0.4) 40%, transparent 58%);
+}
+.hero-logo, .hero-button { position: absolute; z-index: 1; left: 50%; transform: translateX(-50%); }
+.hero-logo {
+  top: calc(var(--header) + 1svh);
+  margin: 0;
+  /* l'altezza comanda: il logo resta sempre sopra le teste */
+  width: min(32svh * 1.886, 78vw);
+}
+.hero-logo img { width: 100%; }
+.hero-button { bottom: clamp(1.75rem, 5svh, 3.5rem); }
+
+/* --- Separatore: una linea spezzata, come il taglio nelle lettere del logo ---- */
+
+.divider {
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+  border: 0;
+}
+.divider::before {
+  content: "";
+  display: block;
+  height: 10px;
+  --stroke: rgba(230, 228, 222, 0.6);
+  background:
+    linear-gradient(to right, transparent, var(--stroke)) left top / calc(50% + 10px) 1px no-repeat,
+    linear-gradient(to left, transparent, var(--stroke)) right bottom / calc(50% + 10px) 1px no-repeat;
+}
+
+/* --- About ---------------------------------------------------------------- */
+
+.about {
+  display: grid;
+  grid-template-columns: 45fr 55fr;
+  gap: var(--gutter);
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: var(--space) var(--gutter);
+}
+.about picture, .booking picture { display: block; min-width: 0; }
+.about-photo { width: 100%; height: 100%; object-fit: cover; object-position: 50% 75%; }
+.about-text {
+  align-self: center;
+  max-width: 44rem;
+}
+
+/* --- Lineup --------------------------------------------------------------- */
+
+.lineup { max-width: var(--page); margin: 0 auto; padding: var(--space) var(--gutter); }
+.lineup-photo {
+  width: 100%;
+  height: min(66.7vw, 60svh); /* lascia vedere titolo e nomi arrivando dal menu */
+  object-fit: cover;
+  object-position: 50% 70%;
+}
+.lineup-text {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2rem var(--gutter);
+  padding-top: clamp(2.5rem, 5vw, 4.5rem);
+}
+.lineup li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.2rem 2rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+.lineup li:first-child { padding-top: 0.6rem; }
+.lineup li:last-child { border: 0; }
+.name { color: var(--paper); font: 500 clamp(1.5rem, 1.2rem + 1vw, 2.1rem)/1.2 var(--body); }
+.role { color: var(--muted); font-style: italic; font-size: 1.1em; }
+
+/* --- Music ---------------------------------------------------------------- */
+
+.music { max-width: var(--page); margin: 0 auto; padding: var(--space) var(--gutter); }
+.music-intro { margin-bottom: 3rem; }
+.music-embeds {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: clamp(1.25rem, 2.5vw, 2.5rem);
+}
+.embed {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(1.5rem, 3vw, 2.5rem);
+  border-radius: 12px;
+  background: var(--bg-raised);
+}
+.embed iframe { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: inherit; }
+.embed h3 { margin: 0 0 1rem; color: var(--paper); font: 400 clamp(1.5rem, 1.2rem + 1vw, 2.1rem)/1.15 var(--title); }
+.embed ol { margin: 0 0 1.75rem; padding: 0 0 0 1.4em; }
+.embed li { padding: 0.15rem 0; }
+.embed li::marker { color: var(--muted); }
+.embed-note { margin: 1.25rem 0 0; color: var(--muted); font-size: 0.85em; line-height: 1.4; }
+.embed-cover { width: 100%; height: auto; cursor: pointer; }
+.spotify { min-height: 520px; }
+.album { display: grid; grid-template-columns: 2fr 3fr; gap: 1.5rem; align-items: center; width: 100%; margin-bottom: 1.5rem; }
+.album h3 { margin: 0; }
+.album .embed-cover { border-radius: 6px; }
+.youtube { justify-content: flex-start; padding-top: 0; }
+.video {
+  position: relative;
+  align-self: stretch;
+  aspect-ratio: 16 / 9;
+  margin: 0 calc(-1 * clamp(1.5rem, 3vw, 2.5rem)) clamp(1.5rem, 2vw, 2rem);
+  border-radius: 12px 12px 0 0;
+  overflow: hidden;
+}
+
+/* --- Booking -------------------------------------------------------------- */
+
+.booking {
+  display: grid;
+  grid-template-columns: 36fr 64fr;
+  gap: 2rem;
+  max-width: var(--page);
+  margin: 0 auto;
+  padding: var(--space) var(--gutter);
+}
+.booking-text {
+  align-self: center;
+}
+.booking h2 { font-size: clamp(2.6rem, 1.6rem + 2.6vw, 4rem); }
+.booking-photo { width: 100%; height: 100%; max-height: 52rem; object-fit: cover; }
+.contacts { margin-bottom: 2.5rem; }
+.contacts li { display: flex; align-items: center; gap: 0.9rem; padding: 0.35rem 0; font-size: 1.1em; }
+.contacts svg { flex: none; width: 1.4rem; color: var(--muted); }
+.contacts a { overflow-wrap: anywhere; }
+
+/* --- Gallery -------------------------------------------------------------- */
+
+.gallery { max-width: var(--page); margin: 0 auto; padding: var(--space) var(--gutter); }
+.gallery-intro { margin-bottom: 3rem; }
+.gallery-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(0.75rem, 1.6vw, 1.5rem); }
+.gallery-grid a { display: block; overflow: hidden; background: #000; }
+.gallery-grid a:focus-visible { outline-offset: -4px; }
+.gallery-grid img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  /* durata = FADE in js/main.js */
+  transition: opacity 0.9s ease-in-out, transform 0.9s ease-in-out;
+}
+.gallery-grid a:hover img { transform: scale(1.03); }
+.gallery-grid .is-swapping img { opacity: 0; }
+
+/* --- Footer --------------------------------------------------------------- */
+
+.site-footer { padding: 4rem var(--gutter) 3.5rem; text-align: center; color: var(--muted); font-size: 1rem; }
+.site-footer p { margin-bottom: 0.3em; }
+.credits span { white-space: nowrap; }
+.social { display: flex; justify-content: center; gap: 0.5rem; margin-bottom: 1.5rem; }
+.social a { display: grid; place-items: center; width: 3rem; height: 3rem; }
+.social svg { width: 1.5rem; height: 1.5rem; }
+
+/* --- Pagine di testo (privacy, 404) --------------------------------------- */
+
+.page { max-width: 46rem; margin: 0 auto; padding: calc(var(--header) + var(--space)) var(--gutter) var(--space); }
+.page h1 { margin: 0 0 2rem; color: var(--paper); font: 400 clamp(2.4rem, 1.6rem + 3vw, 4rem)/1.05 var(--title); }
+.page h2 { margin: 2.5rem 0 0.75rem; font: 500 1.35rem/1.3 var(--body); }
+.page ul { margin: 0 0 1.2em; padding-left: 1.2em; list-style: disc; }
+.page li { margin-bottom: 0.5em; }
+.menu-page a { color: var(--paper); text-decoration: none; font-weight: 500; }
+.page .button { margin: 1rem 0.75rem 0 0; }
+
+/* --- Foto ingrandita ------------------------------------------------------ */
+
+.lightbox {
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: rgba(8, 8, 8, 0.96);
+  color: var(--text);
+}
+.lightbox figure { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1rem; height: 100%; margin: 0; padding: 4rem clamp(0.5rem, 6vw, 6rem) 1.5rem; }
+.lightbox img { min-height: 0; max-width: 100%; max-height: 100%; object-fit: contain; }
+.lightbox figcaption { flex: none; text-align: center; }
+.lightbox strong { margin-right: 0.5em; color: var(--paper); font-weight: 500; }
+.lightbox button {
+  position: absolute;
+  width: 3.25rem;
+  height: 3.25rem;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--paper);
+  font: 400 2.5rem/1 var(--body);
+  cursor: pointer;
+}
+.lightbox button:hover { color: #fff; }
+.lightbox button:focus-visible { outline-offset: -4px; }
+.lightbox-close { top: 0.5rem; right: 0.75rem; }
+.lightbox-prev, .lightbox-next { top: calc(50% - 1.6rem); }
+.lightbox-prev { left: 0.75rem; }
+.lightbox-next { right: 0.75rem; }
+
+/* --- Schermi piccoli o verticali ------------------------------------------- */
+/* stessa condizione delle <source> in index.html */
+
+@media (max-width: 960px), (max-aspect-ratio: 1/1) {
+  .about, .booking, .music-embeds, .lineup-text { grid-template-columns: 1fr; }
+  .lineup-text { gap: 0; }
+  .about, .booking { gap: 2.5rem; }
+  .about-photo { height: auto; }
+  .booking picture { order: -1; }
+  .booking-photo { height: auto; }
+  .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+  .lightbox-prev, .lightbox-next { top: auto; bottom: 0.5rem; }
+  .lightbox figure { padding-bottom: 4.5rem; }
+}
+
+@media (max-aspect-ratio: 1/1) {
+  /* Foto verticale intera in larghezza, così si vedono tutti e quattro;
+     sopra, il fogliame scuro sfuma nel nero dietro al logo */
+  .hero-photo {
+    top: auto;
+    height: min(100%, 150vw);
+    object-position: 50% 100%;
+    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 30%);
+    mask-image: linear-gradient(to bottom, transparent, #000 30%);
+  }
+  .hero-logo { top: calc(var(--header) + 2svh); width: min(24svh * 1.886, 78vw); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.is-ready { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; }
+}

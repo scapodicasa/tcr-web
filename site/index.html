@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Cracking Reeds | Irish folk band from Turin, Italy</title>
+  <meta name="description" content="The Cracking Reeds: Irish folk band from Turin, Italy. Listen to our music and book a show.">
+  <meta name="theme-color" content="#161616">
+  <link rel="canonical" href="https://thecrackingreeds.band/">
+  <link rel="alternate" hreflang="en" href="https://thecrackingreeds.band/">
+  <link rel="alternate" hreflang="it" href="https://thecrackingreeds.band/it/">
+  <link rel="alternate" hreflang="x-default" href="https://thecrackingreeds.band/">
+
+  <!-- Prima visita: se il browser preferisce l'italiano si passa a /it/. La scelta fatta dal menu ha la precedenza. -->
+  <script>
+    (function () {
+      var lang = null;
+      try { lang = localStorage.getItem('lang'); } catch (e) {}
+      if (!lang) {
+        lang = (navigator.languages || [navigator.language || 'en'])
+          .map(function (l) { return l.slice(0, 2).toLowerCase(); })
+          .filter(function (l) { return l === 'it' || l === 'en'; })[0];
+      }
+      if (lang === 'it') location.replace('it/' + location.search + location.hash);
+    })();
+  </script>
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="The Cracking Reeds | Irish folk band from Turin, Italy">
+  <meta property="og:description" content="Irish folk band from Turin, Italy. Listen to our music and book a show.">
+  <meta property="og:url" content="https://thecrackingreeds.band/">
+  <meta property="og:locale" content="en_GB">
+  <meta property="og:locale:alternate" content="it_IT">
+  <meta property="og:site_name" content="The Cracking Reeds">
+  <meta property="og:image" content="https://thecrackingreeds.band/images/og.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+
+  <link rel="preload" href="fonts/ed-brigid.woff" as="font" type="font/woff" crossorigin>
+  <link rel="preload" href="fonts/alegreya-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MusicGroup",
+  "@id": "https://thecrackingreeds.band/#band",
+  "name": "The Cracking Reeds",
+  "url": "https://thecrackingreeds.band/",
+  "image": "https://thecrackingreeds.band/images/og.jpg",
+  "description": "The Cracking Reeds: Irish folk band from Turin, Italy. Listen to our music and book a show.",
+  "genre": [
+    "Irish folk",
+    "Irish traditional music"
+  ],
+  "foundingDate": "2023",
+  "foundingLocation": {
+    "@type": "Place",
+    "name": "Turin",
+    "address": {
+      "@type": "PostalAddress",
+      "addressLocality": "Torino",
+      "addressCountry": "IT"
+    }
+  },
+  "member": [
+    {
+      "@type": "Person",
+      "name": "Debora Giolo"
+    },
+    {
+      "@type": "Person",
+      "name": "Bianca Massari"
+    },
+    {
+      "@type": "Person",
+      "name": "Simone Capodicasa"
+    },
+    {
+      "@type": "Person",
+      "name": "Simone Dani"
+    }
+  ],
+  "album": {
+    "@type": "MusicAlbum",
+    "name": "The Cracking Reeds",
+    "url": "https://open.spotify.com/album/79UP2AlcSLvYb2q3vNaztq",
+    "numTracks": 5
+  },
+  "sameAs": [
+    "https://www.instagram.com/thecrackingreeds.band/",
+    "https://www.youtube.com/@TheCrackingReeds",
+    "https://www.facebook.com/thecrackingreeds.band"
+  ]
+}
+  </script>
+  <script src="js/contacts.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#about">Skip to content</a>
+
+  <header class="site-header">
+    <a class="brand" href="#top">The Cracking Reeds</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu" data-close="Close">Menu</button>
+    <nav id="menu" class="menu" aria-label="Main">
+      <a href="#about">About</a>
+      <a href="#lineup">Lineup</a>
+      <a href="#music">Our music</a>
+      <a href="#booking">Book a show</a>
+      <a href="#gallery">Gallery</a>
+      <a class="lang" href="it/" lang="it" hreflang="it">Italiano</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero" id="top">
+      <picture>
+        <source media="(max-aspect-ratio: 1/1)" srcset="images/hero-portrait.webp">
+        <img class="hero-photo" src="images/hero-1600.webp" srcset="images/hero-1600.webp 1600w, images/hero-2560.webp 2560w" sizes="100vw" alt="The four members of The Cracking Reeds in front of an old stone wall" fetchpriority="high">
+      </picture>
+      <h1 class="hero-logo"><img src="images/logo.svg" alt="The Cracking Reeds" width="858" height="455"></h1>
+      <a class="button button-solid hero-button" href="#about">Discover</a>
+    </section>
+
+    <section class="about" id="about">
+      <picture>
+        <!-- su telefono e tablet una foto diversa, per non ripetere quella dell'hero -->
+        <source media="(max-width: 960px), (max-aspect-ratio: 1/1)" srcset="images/about-mobile-800.webp 800w, images/about-mobile-1500.webp 1500w" sizes="100vw" width="1500" height="1200">
+        <img class="about-photo" src="images/about-700.webp" srcset="images/about-700.webp 700w, images/about-1200.webp 1200w" sizes="(max-width: 960px) 100vw, 45vw" width="1200" height="1799" alt="The Cracking Reeds" loading="lazy">
+      </picture>
+      <div class="about-text">
+        <h2>About</h2>
+        <p>When musicians with diverse experiences and musical backgrounds meet and their passion for Irish music stands out, The Cracking Reeds is what you get. Born in 2023 in Turin, the band is made up of members coming from various musical realities, who have trained with some of the most important national and international artists and have live performance experience both in Italy and abroad.</p>
+        <p>Each musician brings with them a wealth of influences and techniques, ranging from classical music to jazz, from rock to traditional music. Blending their knowledge together leads to the creation of a personal sound that respects the stylistic elements of Irish musical tradition, while maintaining a unique freshness and modernity.</p>
+        <p>The repertoire ranges from well-known songs to least famous ones, enriched with typical tunes from the lively sessions in Irish pubs. This mix allows the audience to feel comfortable while discovering intriguing new melodies that will surely strike a chord with their emotions.</p>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="lineup" id="lineup">
+      <img class="lineup-photo" src="images/lineup-900.webp" srcset="images/lineup-900.webp 900w, images/lineup-1800.webp 1800w" sizes="100vw" width="1800" height="1201" alt="The Cracking Reeds in front of a stone wall" loading="lazy">
+      <div class="lineup-text">
+        <h2>Lineup</h2>
+        <ul>
+          <li><span class="name">Debora Giolo</span> <span class="role">vocals</span></li>
+          <li><span class="name">Bianca Massari</span> <span class="role">drums</span></li>
+          <li><span class="name">Simone Capodicasa</span> <span class="role">uilleann pipes, whistles &amp; flute</span></li>
+          <li><span class="name">Simone Dani</span> <span class="role">guitar</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="music" id="music">
+      <div class="music-intro">
+        <h2>Our music</h2>
+        <p>Find more music and videos on our <a href="https://www.youtube.com/@TheCrackingReeds" target="_blank" rel="noopener">YouTube channel</a>!</p>
+      </div>
+      <div class="music-embeds">
+        <!-- I player si caricano solo al clic (js/main.js): prima non parte alcuna richiesta a Spotify o YouTube. -->
+        <div class="embed spotify">
+          <div class="album">
+            <img class="embed-cover" src="images/album-cover.webp" width="640" height="640" alt="Cover of the album The Cracking Reeds" loading="lazy">
+            <h3>The Cracking Reeds</h3>
+          </div>
+          <ol>
+            <li>The Rambling Irishman</li>
+            <li>False Lady</li>
+            <li>Bonny Boy</li>
+            <li>Chanter’s Tune</li>
+            <li>Madame I’m a Darling</li>
+          </ol>
+          <a class="button button-solid" href="https://open.spotify.com/album/79UP2AlcSLvYb2q3vNaztq" target="_blank" rel="noopener" data-embed="https://open.spotify.com/embed/album/79UP2AlcSLvYb2q3vNaztq?utm_source=generator" data-title="Spotify: The Cracking Reeds">Play on Spotify</a>
+          <p class="embed-note">The player is loaded from Spotify, which sets its own cookies. <a href="privacy/">Privacy</a></p>
+        </div>
+        <div class="embed youtube">
+          <div class="video">
+            <img class="embed-cover" src="images/video-false-lady.webp" width="1280" height="720" alt="Thumbnail of the video False Lady" loading="lazy">
+          </div>
+          <h3>False Lady</h3>
+          <a class="button button-solid" href="https://www.youtube.com/watch?v=hh5RQHHq6cs" target="_blank" rel="noopener" data-embed="https://www.youtube-nocookie.com/embed/hh5RQHHq6cs?autoplay=1" data-title="YouTube: False Lady">Play video</a>
+          <p class="embed-note">The video is loaded from YouTube, which may collect data about your visit. <a href="privacy/">Privacy</a></p>
+        </div>
+      </div>
+    </section>
+
+    <hr class="divider">
+
+    <section class="booking" id="booking">
+      <div class="booking-text">
+        <h2>Book a show</h2>
+        <ul class="contacts">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="m3 6.5 9 7 9-7"/></svg><a data-user="info" data-domain="thecrackingreeds.band">info [at sign] thecrackingreeds.band</a></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M4 3.5h4l2 5-2.5 1.8a12 12 0 0 0 6.2 6.2L15.500 14l5 2v4a1.500 1.500 0 0 1-1.600 1.500A17 17 0 0 1 2.500 5.100 1.500 1.500 0 0 1 4 3.500Z"/></svg><a data-phone="4687 065 823 93+">Enable JavaScript to see our number</a></li>
+        </ul>
+        <a class="button" href="https://drive.google.com/drive/folders/1qrlnnMofI9by1LlAIdMAkVHrIZCYt4Bn" target="_blank" rel="noopener">Get our press kit</a>
+      </div>
+      <picture>
+        <!-- su telefono e tablet una foto diversa, per non ripetere quella dell'hero -->
+        <source media="(max-width: 960px), (max-aspect-ratio: 1/1)" srcset="images/booking-mobile-900.webp 900w, images/booking-mobile-1800.webp 1800w" sizes="100vw" width="1800" height="1201">
+        <img class="booking-photo" src="images/booking-900.webp" srcset="images/booking-900.webp 900w, images/booking-1800.webp 1800w" sizes="(max-width: 960px) 100vw, 62vw" width="1800" height="1201" alt="Portrait of The Cracking Reeds" loading="lazy">
+      </picture>
+    </section>
+
+    <hr class="divider">
+
+    <section class="gallery" id="gallery">
+      <div class="gallery-intro">
+        <h2>Gallery</h2>
+        <p>Bites from our best moments</p>
+      </div>
+      <!-- To add a photo, add a <li> here and in it/index.html. Six are shown at a time; the others rotate in (js/main.js). -->
+      <ul class="gallery-grid">
+        <li><a href="images/gallery/promo-2024-4.webp" data-title="Promo shoot 2024" data-credit="Pic by Luca Migliore."><img src="images/gallery/promo-2024-4-thumb.webp" alt="Promo shoot 2024" width="900" height="600" loading="lazy"></a></li>
+        <li><a href="images/gallery/montaud-2024-2.webp" data-title="Montaud Festival 2024" data-credit="Pic by Simone Candeo."><img src="images/gallery/montaud-2024-2-thumb.webp" alt="Montaud Festival 2024" width="900" height="600" loading="lazy"></a></li>
+        <li><a href="images/gallery/promo-2024-3.webp" data-title="Promo shoot 2024" data-credit="Pic by Luca Migliore."><img src="images/gallery/promo-2024-3-thumb.webp" alt="Promo shoot 2024" width="900" height="600" loading="lazy"></a></li>
+        <li><a href="images/gallery/promo-2026-2.webp" data-title="Promo shoot 2026" data-credit="Pic by Alessio Morabito."><img src="images/gallery/promo-2026-2-thumb.webp" alt="Promo shoot 2026" width="900" height="600" loading="lazy"></a></li>
+        <li><a href="images/gallery/promo-2024-5.webp" data-title="Promo shoot 2024" data-credit="Pic by Luca Migliore."><img src="images/gallery/promo-2024-5-thumb.webp" alt="Promo shoot 2024" width="900" height="600" loading="lazy"></a></li>
+        <li><a href="images/gallery/promo-2024-1.webp" data-title="Promo shoot 2024" data-credit="Pic by Luca Migliore."><img src="images/gallery/promo-2024-1-thumb.webp" alt="Promo shoot 2024" width="900" height="600" loading="lazy"></a></li>
+        <li><a href="images/gallery/promo-2026-1.webp" data-title="Promo shoot 2026" data-credit="Pic by Alessio Morabito."><img src="images/gallery/promo-2026-1-thumb.webp" alt="Promo shoot 2026" width="900" height="600" loading="lazy"></a></li>
+        <li><a href="images/gallery/montaud-2024-1.webp" data-title="Montaud Festival 2024" data-credit="Pic by Simone Candeo."><img src="images/gallery/montaud-2024-1-thumb.webp" alt="Montaud Festival 2024" width="900" height="600" loading="lazy"></a></li>
+        <li><a href="images/gallery/promo-2024-2.webp" data-title="Promo shoot 2024" data-credit="Pic by Luca Migliore."><img src="images/gallery/promo-2024-2-thumb.webp" alt="Promo shoot 2024" width="900" height="600" loading="lazy"></a></li>
+      </ul>
+    </section>
+  </main>
+
+  <hr class="divider">
+
+  <footer class="site-footer">
+    <ul class="social">
+      <li><a href="https://www.instagram.com/thecrackingreeds.band/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M224,202.66A53.34,53.34,0,1,0,277.36,256,53.38,53.38,0,0,0,224,202.66Zm124.71-41a54,54,0,0,0-30.41-30.41c-21-8.29-71-6.43-94.3-6.43s-73.25-1.93-94.31,6.43a54,54,0,0,0-30.41,30.41c-8.28,21-6.43,71.05-6.43,94.33S91,329.26,99.32,350.33a54,54,0,0,0,30.41,30.41c21,8.29,71,6.43,94.31,6.43s73.24,1.93,94.3-6.43a54,54,0,0,0,30.41-30.41c8.35-21,6.43-71.05,6.43-94.33S357.1,182.74,348.75,161.67ZM224,338a82,82,0,1,1,82-82A81.9,81.9,0,0,1,224,338Zm85.38-148.3a19.14,19.14,0,1,1,19.13-19.14A19.1,19.1,0,0,1,309.42,189.74ZM400,32H48A48,48,0,0,0,0,80V432a48,48,0,0,0,48,48H400a48,48,0,0,0,48-48V80A48,48,0,0,0,400,32ZM382.88,322c-1.29,25.63-7.14,48.34-25.85,67s-41.4,24.63-67,25.85c-26.41,1.49-105.59,1.49-132,0-25.63-1.29-48.26-7.15-67-25.85s-24.63-41.42-25.85-67c-1.49-26.42-1.49-105.61,0-132,1.29-25.63,7.07-48.34,25.85-67s41.47-24.56,67-25.78c26.41-1.49,105.59-1.49,132,0,25.63,1.29,48.33,7.15,67,25.85s24.63,41.42,25.85,67.05C384.37,216.44,384.37,295.56,382.88,322Z"/></svg></a></li>
+      <li><a href="https://www.youtube.com/@TheCrackingReeds" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 448 512" aria-hidden="true"><path fill="currentColor" d="M186.8 202.1l95.2 54.1-95.2 54.1V202.1zM448 80v352c0 26.5-21.5 48-48 48H48c-26.5 0-48-21.5-48-48V80c0-26.5 21.5-48 48-48h352c26.5 0 48 21.5 48 48zm-42 176.3s0-59.6-7.6-88.2c-4.2-15.8-16.5-28.2-32.2-32.4C337.9 128 224 128 224 128s-113.9 0-142.2 7.7c-15.7 4.2-28 16.6-32.2 32.4-7.6 28.5-7.6 88.2-7.6 88.2s0 59.6 7.6 88.2c4.2 15.8 16.5 27.7 32.2 31.9C110.1 384 224 384 224 384s113.9 0 142.2-7.7c15.7-4.2 28-16.1 32.2-31.9 7.6-28.5 7.6-88.1 7.6-88.1z"/></svg></a></li>
+      <li><a href="https://www.facebook.com/thecrackingreeds.band" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 320 512" aria-hidden="true"><path fill="currentColor" d="M279.14 288l14.22-92.66h-88.91v-60.13c0-25.35 12.42-50.06 52.24-50.06h40.42V6.26S260.43 0 225.36 0c-73.22 0-121.08 44.38-121.08 124.72v70.62H22.89V288h81.39v224h100.17V288z"/></svg></a></li>
+      <li><a href="#booking" data-user="info" data-domain="thecrackingreeds.band" aria-label="Email"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="m3 6.5 9 7 9-7"/></svg></a></li>
+    </ul>
+    <p class="credits">Photos by <span>Alessio Morabito</span>, <span>Simone Candeo</span> and <span>Luca Migliore</span>.</p>
+    <p>The Cracking Reeds | Made with <span role="img" aria-label="love">&#9829;&#xFE0E;</span> by SC. | <a href="privacy/">Privacy</a></p>
+  </footer>
+
+  <dialog class="lightbox" aria-label="Photo viewer">
+    <figure>
+      <img alt="">
+      <figcaption><strong></strong> <span></span></figcaption>
+    </figure>
+    <button class="lightbox-close" type="button" aria-label="Close">&times;</button>
+    <button class="lightbox-prev" type="button" aria-label="Previous photo">&lsaquo;</button>
+    <button class="lightbox-next" type="button" aria-label="Next photo">&rsaquo;</button>
+  </dialog>
+</body>
+</html>

@@ -1,16 +1,6 @@
 # macOS
 .DS_Store
 
-# Output della build: lo genera la pipeline di deploy (.github/workflows/hugo.yaml)
-public/
-
-# Cache di Hugo (SCSS compilato, immagini processate): rigenerata a ogni build
-resources/_gen/
-.hugo_build.lock
-
-# Dipendenze Node (non usate al momento, ma la pipeline le installerebbe da sé)
-node_modules/
-
 # Foto originali a piena risoluzione: non servono al sito, sono pesanti per git.
-# Il sito usa le versioni ridimensionate in static/images.
+# Il sito usa le versioni ridimensionate in site/images.
 originals/
